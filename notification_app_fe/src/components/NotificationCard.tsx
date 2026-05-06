@@ -13,15 +13,15 @@ interface Props {
 }
 
 const TYPE_COLORS = {
-  Placement: '#2e7d32', // Green
-  Result: '#ed6c02',    // Orange
-  Event: '#0288d1',     // Blue
+  Placement: '#0067b8', // Microsoft Blue for action
+  Result: '#d83b01',    // Microsoft Orange/Red
+  Event: '#107c10',     // Microsoft Green
 };
 
 const TYPE_ICONS = {
-  Placement: <WorkIcon fontSize="small" />,
-  Result: <SchoolIcon fontSize="small" />,
-  Event: <EventIcon fontSize="small" />,
+  Placement: <WorkIcon sx={{ fontSize: 18 }} />,
+  Result: <SchoolIcon sx={{ fontSize: 18 }} />,
+  Event: <EventIcon sx={{ fontSize: 18 }} />,
 };
 
 export default function NotificationCard({ notification }: Props) {
@@ -35,44 +35,69 @@ export default function NotificationCard({ notification }: Props) {
   };
 
   return (
-    <Badge 
-      color="error" 
-      variant="dot" 
-      invisible={isRead} 
-      sx={{ width: '100%', mb: 2 }}
+    <Card 
+      component="article"
+      onClick={handleClick}
+      aria-label={`${notification.Type} notification: ${notification.Message}`}
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && handleClick()}
+      sx={{ 
+        width: '100%', 
+        mb: 3,
+        cursor: 'pointer',
+        bgcolor: isRead ? '#fcfcfc' : '#ffffff',
+        border: '1px solid #e6e6e6',
+        '&:hover': {
+          boxShadow: '0 8px 16px rgba(0,0,0,0.1)',
+        }
+      }}
     >
-      <Card 
-        elevation={isRead ? 1 : 4}
-        onClick={handleClick}
-        sx={{ 
-          width: '100%', 
-          cursor: 'pointer',
-          borderLeft: `6px solid ${TYPE_COLORS[notification.Type]}`,
-          bgcolor: isRead ? '#fafafa' : '#ffffff',
-          transition: 'all 0.2s ease-in-out',
-          '&:hover': {
-            transform: 'translateY(-2px)',
-            boxShadow: 6,
-          },
-        }}
-      >
-        <CardContent>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              {TYPE_ICONS[notification.Type]}
-              <Typography variant="overline" sx={{ fontWeight: 'bold', color: TYPE_COLORS[notification.Type] }}>
-                {notification.Type}
-              </Typography>
-            </Box>
-            <Typography variant="caption" color="text.secondary">
-              {new Date(notification.Timestamp).toLocaleString()}
-            </Typography>
-          </Box>
-          <Typography variant="body1" sx={{ fontWeight: isRead ? 'normal' : 'bold' }}>
-            {notification.Message}
+      <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1 }}>
+          <Typography 
+            variant="caption" 
+            sx={{ 
+              fontWeight: 600, 
+              color: TYPE_COLORS[notification.Type],
+              fontSize: '13px'
+            }}
+          >
+            {notification.Type}
           </Typography>
-        </CardContent>
-      </Card>
-    </Badge>
+          <Typography variant="caption" sx={{ color: '#616161', fontSize: '12px' }}>
+            {new Date(notification.Timestamp).toLocaleDateString()}
+          </Typography>
+        </Box>
+        <Typography 
+          variant="h6" 
+          sx={{ 
+            fontSize: '18px', 
+            fontWeight: isRead ? 400 : 600,
+            mb: 2,
+            lineHeight: 1.4
+          }}
+        >
+          {notification.Message}
+        </Typography>
+        <Typography 
+          variant="button" 
+          sx={{ 
+            color: '#0067b8', 
+            fontSize: '15px', 
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 0.5,
+            '&:after': {
+              content: '">"',
+              fontSize: '12px',
+              ml: 0.5
+            }
+          }}
+        >
+          View details
+        </Typography>
+      </CardContent>
+    </Card>
   );
 }

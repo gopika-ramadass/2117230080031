@@ -9,33 +9,58 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <AppBar position="sticky" sx={{ bgcolor: '#ffffff', color: '#1976d2', boxShadow: 1 }}>
+    <AppBar 
+      component="header" 
+      position="sticky" 
+      sx={{ 
+        bgcolor: '#ffffff', 
+        color: '#000000', 
+        boxShadow: 'none',
+        borderBottom: '1px solid #e6e6e6' 
+      }}
+    >
       <Container maxWidth="lg">
-        <Toolbar disableGutters>
+        <Toolbar disableGutters component="nav" aria-label="Main Navigation" sx={{ height: '54px', minHeight: '54px' }}>
           <Typography
             variant="h6"
             noWrap
-            component="div"
-            sx={{ flexGrow: 1, fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: 1 }}
+            component="h1"
+            sx={{ 
+              flexGrow: 1, 
+              fontWeight: 600, 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: 1,
+              fontSize: '18px',
+              color: '#000000'
+            }}
           >
-            AFFORDMED Notifications
+            AFFORDMED
           </Typography>
-          <Box sx={{ display: 'flex', gap: 2 }}>
+          <Box sx={{ display: 'flex', gap: { xs: 1, sm: 3 } }}>
             <Button 
               component={Link} 
               href="/" 
-              color={pathname === '/' ? 'primary' : 'inherit'}
-              sx={{ fontWeight: pathname === '/' ? 'bold' : 'normal' }}
+              aria-current={pathname === '/' ? 'page' : undefined}
+              sx={{ 
+                fontWeight: 700,
+                color: pathname === '/' ? 'primary.main' : 'text.secondary',
+                '&:hover': { bgcolor: 'rgba(25, 118, 210, 0.04)' }
+              }}
             >
               All
             </Button>
             <Button 
               component={Link} 
               href="/priority" 
-              color={pathname === '/priority' ? 'primary' : 'inherit'}
-              sx={{ fontWeight: pathname === '/priority' ? 'bold' : 'normal' }}
+              aria-current={pathname === '/priority' ? 'page' : undefined}
+              sx={{ 
+                fontWeight: 700,
+                color: pathname === '/priority' ? 'primary.main' : 'text.secondary',
+                '&:hover': { bgcolor: 'rgba(25, 118, 210, 0.04)' }
+              }}
             >
-              Priority Inbox
+              Priority
             </Button>
           </Box>
         </Toolbar>

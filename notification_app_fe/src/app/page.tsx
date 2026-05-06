@@ -15,14 +15,19 @@ export default function AllNotifications() {
   const loadNotifications = async () => {
     setLoading(true);
     try {
+      /**
+       * Primary Data Fetch:
+       * Retrieves all notifications filtered by type.
+       * Uses the server-side proxy to handle cross-origin authentication.
+       */
       const data = await fetchNotifications({ 
         notification_type: filter === "All" ? undefined : filter,
-        limit: 10 
+        limit: 10 // Respecting API constraints
       });
       setNotifications(data.notifications);
       setError(null);
     } catch (err: any) {
-      setError("Failed to load notifications. Please try again later.");
+      setError("Unable to sync notifications. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -33,22 +38,36 @@ export default function AllNotifications() {
   }, [filter]);
 
   return (
-    <Container maxWidth="md" sx={{ py: 4 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-        <Typography variant="h5" sx={{ fontWeight: 'bold' }}>All Notifications</Typography>
+    <Container maxWidth="md" sx={{ py: { xs: 4, sm: 8 } }}>
+      <Box sx={{ 
+        display: 'flex', 
+        flexDirection: { xs: 'column', sm: 'row' },
+        justifyContent: 'space-between', 
+        alignItems: { xs: 'flex-start', sm: 'flex-end' }, 
+        gap: 4,
+        mb: 8 
+      }}>
+        <Box>
+          <Typography variant="h4" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
+            All Notifications
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Stay updated with the latest campus activities and announcements.
+          </Typography>
+        </Box>
         
-        <FormControl size="small" sx={{ minWidth: 150 }}>
-          <InputLabel id="filter-label">Filter by Type</InputLabel>
+        <FormControl variant="standard" sx={{ minWidth: 200 }}>
+          <InputLabel id="filter-label" sx={{ fontSize: '14px' }}>Filter by Category</InputLabel>
           <Select
             labelId="filter-label"
             value={filter}
-            label="Filter by Type"
             onChange={(e) => setFilter(e.target.value as NotificationType)}
+            sx={{ fontSize: '15px', fontWeight: 600 }}
           >
-            <MenuItem value="All">All Types</MenuItem>
-            <MenuItem value="Placement">Placement</MenuItem>
-            <MenuItem value="Result">Result</MenuItem>
-            <MenuItem value="Event">Event</MenuItem>
+            <MenuItem value="All">All Notifications</MenuItem>
+            <MenuItem value="Placement">Placements</MenuItem>
+            <MenuItem value="Result">Results</MenuItem>
+            <MenuItem value="Event">Events</MenuItem>
           </Select>
         </FormControl>
       </Box>

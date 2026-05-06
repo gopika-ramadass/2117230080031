@@ -3,39 +3,59 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1976d2',
-    },
-    secondary: {
-      main: '#9c27b0',
+      main: '#0067b8', // Microsoft Blue
+      contrastText: '#ffffff',
     },
     background: {
-      default: '#f4f6f8',
+      default: '#ffffff', // Pure white background
+      paper: '#ffffff',
+    },
+    text: {
+      primary: '#000000',
+      secondary: '#616161',
     },
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-    h5: {
-      fontWeight: 700,
+    fontFamily: '"Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif',
+    h4: {
+      fontWeight: 600,
+      color: '#000000',
     },
-    overline: {
-      fontWeight: 700,
-      letterSpacing: '1px',
+    h5: {
+      fontWeight: 600,
+      color: '#000000',
+    },
+    button: {
+      textTransform: 'none',
+      fontWeight: 600,
     },
   },
   components: {
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12,
-        },
-      },
-    },
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
-          textTransform: 'none',
-          fontWeight: 600,
+          borderRadius: '2px', // Microsoft style is very square or slightly rounded
+          padding: '6px 20px',
+          fontSize: '15px',
+        },
+        containedPrimary: {
+          backgroundColor: '#0067b8',
+          '&:hover': {
+            backgroundColor: '#005da6',
+          },
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: '0px', // Flat cards
+          border: '1px solid #e6e6e6',
+          boxShadow: 'none',
+          transition: 'box-shadow 0.3s ease',
+          '&:hover': {
+            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+          },
         },
       },
     },

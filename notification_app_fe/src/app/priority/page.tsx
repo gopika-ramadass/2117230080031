@@ -6,6 +6,11 @@ import { fetchNotifications } from '@/api/notifications';
 import { Notification, NotificationType } from '@/api/types';
 import NotificationCard from '@/components/NotificationCard';
 
+/**
+ * Priority Ranking Logic:
+ * 1. Weight-based importance: Placement (3) > Result (2) > Event (1)
+ * 2. Recency-based sorting: Newer notifications appear first within the same weight class
+ */
 const TYPE_WEIGHTS: Record<string, number> = {
   "Placement": 3,
   "Result": 2,
@@ -22,25 +27,32 @@ export default function PriorityInbox() {
   const loadPriorityNotifications = async () => {
     setLoading(true);
     try {
-      // Fetch a larger set to sort accurately in the frontend if needed,
-      // or rely on the API if it supported priority sorting (not explicitly stated for API).
-      // Following Stage 1 logic: Fetch all, sort by weight + recency, then slice.
+      /**
+       * Fetch data from the local proxy to bypass CORS restrictions.
+       * The proxy handles authorization server-side.
+       */
       const data = await fetchNotifications({ 
         notification_type: typeFilter === "All" ? undefined : typeFilter,
-        limit: 10 
+        limit: 10 // Respecting API constraints (max 10)
       });
 
-      const sorted = data.notifications.sort((a, b) => {
+      // Apply priority sorting: Weight (Primary) then Timestamp (Secondary)
+      const sorted = [...data.notifications].sort((a, b) => {
         const weightA = TYPE_WEIGHTS[a.Type] || 0;
         const weightB = TYPE_WEIGHTS[b.Type] || 0;
-        if (weightA !== weightB) return weightB - weightA;
+        
+        if (weightA !== weightB) {
+          return weightB - weightA; // Higher weight first
+        }
+        
+        // If weights are equal, sort by newest first
         return new Date(b.Timestamp).getTime() - new Date(a.Timestamp).getTime();
       }).slice(0, limit);
 
       setNotifications(sorted);
       setError(null);
     } catch (err: any) {
-      setError("Failed to load priority inbox.");
+      setError("Unable to load priority inbox. Please check your connection.");
     } finally {
       setLoading(false);
     }

@@ -1,39 +1,47 @@
-# Notification System Design - Stage 1
+Notification System Design - Stage 1
+Priority Inbox Approach
+The Priority Inbox helps students focus on the most important updates by ranking notifications based on their type and how recent they are.
 
-## Priority Inbox Approach
+Priority Calculation
+Each notification gets a weight based on its category:
 
-The Priority Inbox is designed to help students focus on the most critical updates by ranking notifications based on their **Type** and **Recency**.
+Placement: Weight 3 (highest priority)
 
-### 1. Priority Calculation
-Each notification is assigned a weight based on its category:
-- **Placement**: Weight 3 (Highest Priority)
-- **Result**: Weight 2
-- **Event**: Weight 1 (Lowest Priority)
+Result: Weight 2
 
-The sorting algorithm follows a multi-tier comparison:
-1. **Primary Sort**: Weight (Descending). `Placement` notifications always appear above `Results`, which appear above `Events`.
-2. **Secondary Sort**: Timestamp (Descending). Within the same category, the most recent notifications are prioritized.
+Event: Weight 1 (lowest priority)
 
-### 2. Efficient Maintenance of Top 'n'
+The sorting works in two steps:
 
-As new notifications stream into the system, maintaining the Top 10 efficiently is crucial. 
+First, sort by weight (highest first). So Placement always shows above Results, which show above Events.
 
-#### Strategy: Min-Heap (Priority Queue)
-Instead of re-sorting the entire dataset (O(N log N)) every time a new notification arrives, we can use a **Min-Heap** of fixed size `k` (where `k = 10`).
+Then, within the same category, sort by timestamp (newest first).
 
-- **Initialization**: Insert the first 10 notifications into the heap (O(k log k)).
-- **Processing New Notifications**:
-  - For each incoming notification, compare its priority with the root of the heap (the minimum priority element in the current Top 10).
-  - If the new notification has a **higher** priority than the root, remove the root and insert the new notification.
-  - Re-heapify the structure.
-- **Complexity**:
-  - Time: **O(N log k)**, where N is the total number of notifications and k is the limit (10).
-  - Space: **O(k)**.
+Keeping Top 10 Efficient
+When new notifications keep coming in, we need to keep just the top 10 without slowing down.
 
-This approach ensures that the system remains responsive even with a high volume of incoming notifications, as we only perform logarithmic operations relative to the small size of the priority inbox (10-20 items).
+Using Min-Heap (Priority Queue)
+Don't resorted everything each time (that's slow, O(N log N)). Use a min-heap fixed at size k=10 instead.
 
-## Implementation Details
+Start: Add first 10 notifications to the heap (O(k log k)).
 
-- **Language**: TypeScript (Node.js)
-- **Logging**: Integrated with a custom reusable `Log` middleware that records every API interaction and processing milestone to the test server.
-- **API**: Consumes the protected `evaluation-service/notifications` endpoint using Bearer authentication.
+For each new one:
+
+Check if it's better than the worst (root) in the current top 10.
+
+If yes, kick out the root and add the new one.
+
+Heap fixes itself.
+
+Time: O(N log k) total, super fast since k=10.
+
+Space: Just O(k).
+
+This keeps things quick even with tons of notifications, since we only do log operations on a tiny heap (10-20 items).
+
+Implementation Details
+Language: TypeScript (Node.js)
+
+Logging: Uses custom Log middleware to track every API call and step, sends to test server.
+
+API: Hits the protected evaluation-service/notifications endpoint with Bearer auth.

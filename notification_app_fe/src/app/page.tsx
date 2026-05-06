@@ -17,7 +17,7 @@ export default function AllNotifications() {
     try {
       const data = await fetchNotifications({ 
         notification_type: filter === "All" ? undefined : filter,
-        limit: 50 
+        limit: 10 
       });
       setNotifications(data.notifications);
       setError(null);

@@ -8,7 +8,7 @@ export async function fetchNotifications(params?: {
   page?: number;
   notification_type?: string;
 }): Promise<NotificationResponse> {
-  const url = new URL(API_BASE);
+  const url = new URL(API_BASE, typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
   if (params?.limit) url.searchParams.append("limit", params.limit.toString());
   if (params?.page) url.searchParams.append("page", params.page.toString());
   if (params?.notification_type && params.notification_type !== "All") {
@@ -18,11 +18,7 @@ export async function fetchNotifications(params?: {
   try {
     await logToService("frontend", "info", "api", `Fetching notifications: ${url.searchParams.toString()}`);
     
-    const response = await fetch(url.toString(), {
-      headers: {
-        Authorization: `Bearer ${AUTH_TOKEN}`,
-      },
-    });
+    const response = await fetch(url.toString());
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);

@@ -27,7 +27,7 @@ export default function PriorityInbox() {
       // Following Stage 1 logic: Fetch all, sort by weight + recency, then slice.
       const data = await fetchNotifications({ 
         notification_type: typeFilter === "All" ? undefined : typeFilter,
-        limit: 100 // Fetch 100 to extract top 'n' reliably
+        limit: 10 
       });
 
       const sorted = data.notifications.sort((a, b) => {
